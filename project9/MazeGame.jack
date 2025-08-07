@@ -1,0 +1,98 @@
+class MazeGame{
+
+    static MazeGame instance;
+    field Player player;
+    field Maze maze;
+    field boolean exit;
+
+
+    constructor MazeGame new() {
+    do Screen.clearScreen();  
+    let maze = Maze.new();
+    let player = Player.new(150, 20, maze);
+    let exit = false;
+
+    return this;
+}
+
+    method void dispose() {
+        do maze.dispose();
+	    do player.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    function void newInstance() {
+		if (~(instance = null)) {
+			do instance.dispose();
+		}
+        let instance = MazeGame.new();
+        return;
+    }
+
+    function MazeGame getInstance() {
+        return instance;
+    }
+
+     method void run() {
+        var char key;
+        
+        while (~exit) {
+            
+            // waits for a key to be pressed.
+            while ((key = 0) & (~exit)) {
+                let key = Keyboard.keyPressed();
+                do player.move();
+                do Sys.wait(50);
+                if (maze.getStrikes() < 1) {
+                    let exit = true;
+                }
+                if ((player.getX() > 502) & (player.getY() < 30)) { 
+                    let exit = true;
+                }
+            }
+
+            if (key = 130) { 
+                do player.setDirection(1);  // left
+            } else {
+                if (key = 132) { 
+                    do player.setDirection(2);  // right
+                } else { 
+                    if (key = 131) { 
+                        do player.setDirection(3);  // up
+                    } else { 
+                        do player.setDirection(4);  // down
+                    }
+                }
+            }
+
+            // waits for a key to be released.
+            while ((~(key = 0)) & (~exit)) {
+                let key = Keyboard.keyPressed();
+                do player.move();
+                do Sys.wait(50);
+            }
+        }
+        
+        if (exit) {
+            if(maze.getStrikes() = 0)
+            {   
+                do Screen.clearScreen();
+                do Output.moveCursor(10,27);
+	            do Output.printString("Game Over");
+            }
+            else { 
+                do Screen.clearScreen();
+                do Output.moveCursor(10,27);
+	            do Output.printString("You Win!!!!");
+            }
+			do maze.dispose();
+			do player.dispose();
+			do Memory.deAlloc(this);
+        }
+        return;
+    }
+
+
+    }
+    

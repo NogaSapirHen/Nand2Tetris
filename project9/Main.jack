@@ -1,0 +1,11 @@
+class Main {
+
+    function void main() {
+        var MazeGame game;
+        do MazeGame.newInstance();
+        let game = MazeGame.getInstance();
+        do game.run();
+        do game.dispose();
+        return;
+    }
+}

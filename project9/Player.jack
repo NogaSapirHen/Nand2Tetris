@@ -1,0 +1,97 @@
+class Player {
+
+    field int x, y;
+    field int direction;
+    field Maze maze;
+    field int r;
+    
+
+    constructor Player new(int Ax, int Ay, Maze gameMaze) {
+        let x = Ax;
+        let y = Ay;
+        let direction = 2;
+        let r = 5;
+        let maze = gameMaze;
+        do show();
+        return this;
+    }
+
+    method void draw() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(0,0,200,30);
+        do Screen.setColor(true);
+        do Output.moveCursor(1,2);
+        do Output.printString("strikes left:");
+        do Output.printInt(maze.getStrikes());
+        do Screen.drawCircle(x, y, r);
+        return;
+    }
+
+    method int getX ()
+    {
+        return x;
+    }
+
+    method int getY ()
+    {
+        return y;
+    }
+
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void show() {
+        do Screen.setColor(true);
+        do draw();
+        return;
+    }
+
+    method void setDirection(int Adirection) {
+        let direction = Adirection;
+        return;
+    }
+
+    method void move() {
+        if (direction = 1) { // left
+            if (maze.canMoveLeft(x,y)) {  
+                let x = x - 3;
+                do Screen.setColor(false);
+                do Screen.drawCircle(x + 3, y, r);
+                do Screen.setColor(true);
+                do draw();
+            }
+        } else { 
+            if (direction = 2) { // right
+                if (maze.canMoveRight(x,y)) { 
+                    let x = x + 3;
+                    do Screen.setColor(false);
+                    do Screen.drawCircle(x - 3, y, r);
+                    do Screen.setColor(true);
+                    do draw();
+                }
+            } else { 
+                if (direction = 3) { // up  
+                    if (maze.canMoveUp(x,y)) { 
+                        let y = y - 3;
+                        do Screen.setColor(false);
+                        do Screen.drawCircle(x, y + 3, r);
+                        do Screen.setColor(true);
+                        do draw();
+                    }
+                } else { // (direction = 4) down 
+                    if (maze.canMoveDown(x,y)) { 
+                        let y = y + 3;
+                        do Screen.setColor(false);
+                        do Screen.drawCircle(x, y - 3, r);
+                        do Screen.setColor(true);
+                        do draw();
+                    }
+                }
+            }
+        }
+        return;
+    }
+}

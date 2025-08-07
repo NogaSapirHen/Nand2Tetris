@@ -1,0 +1,310 @@
+class Maze {
+
+    field Array verticalWalls;      // X coordinates of vertical walls
+    field Array verticalWallStartY; // start Y of each vertical wall
+    field Array verticalWallEndY;   // end Y of each vertical wall
+    field int numVerticalWalls;     // count of vertical walls
+    
+    field Array horizontalWalls;    // Y coordinates of horizontal walls
+    field Array horizontalWallStartX; // start X of each horizontal wall
+    field Array horizontalWallEndX;   // end X of each horizontal wall
+    field int numHorizontalWalls;     // count of horizontal walls
+    
+    static Maze instance;
+    field int strikes;
+
+    constructor Maze new() {
+        let numVerticalWalls = 16;   
+        let numHorizontalWalls = 16;  
+        
+        let verticalWalls = Array.new(numVerticalWalls);
+        let verticalWallStartY = Array.new(numVerticalWalls);
+        let verticalWallEndY = Array.new(numVerticalWalls);
+        
+        let horizontalWalls = Array.new(numHorizontalWalls);
+        let horizontalWallStartX = Array.new(numHorizontalWalls);
+        let horizontalWallEndX = Array.new(numHorizontalWalls);
+        let strikes = 25;
+        do initializeWalls();
+        do draw(0);  
+        return this;
+    }
+
+    function void newInstance()
+    {
+        let instance = Maze.new();
+        return;
+    }
+
+    function Maze getInstance() {
+        return instance;
+    }
+
+    method void draw(int location) {
+        
+        do Screen.setColor(true);
+
+        do Screen.drawRectangle(0,30,10,250); 
+        do Screen.drawRectangle(0,240,510,250);
+        do Screen.drawRectangle(0,0,510,10);
+        do Screen.drawRectangle(470,0,480,220);
+        do Screen.drawRectangle(0,30,450,40);
+        do Screen.drawRectangle(30,60,40,220);
+        do Screen.drawRectangle(30,60,180,70); ///****
+        do Screen.drawRectangle(30,210,480,220);
+        do Screen.drawRectangle(60,90,70,190);
+        do Screen.drawRectangle(60,180,160,190);
+        do Screen.drawRectangle(60,150,130,160);
+        do Screen.drawRectangle(90,90,100,130);
+        do Screen.drawRectangle(90,120,160,130); 
+        
+        
+        do Screen.drawRectangle(150,140,160,190);
+        do Screen.drawRectangle(180,120,190,190);
+        do Screen.drawRectangle(180,120,220,130);
+        do Screen.drawRectangle(120,90,320,100);
+        do Screen.drawRectangle(200,30,210,90);
+        do Screen.drawRectangle(210,120,220,160);
+        do Screen.drawRectangle(180,180,450,190);
+        do Screen.drawRectangle(440,180,450,220);//**
+        do Screen.drawRectangle(240,90,250,130);
+        do Screen.drawRectangle(240,120,290,130);
+        do Screen.drawRectangle(310,90,320,160);
+        do Screen.drawRectangle(240,150,390,160);
+        do Screen.drawRectangle(230,60,450,70);//**
+        do Screen.drawRectangle(440,30,450,70);// **
+        do Screen.drawRectangle(340,60,350,130);
+        do Screen.drawRectangle(340,120,420,130);
+        do Screen.drawRectangle(410,120,420,160);
+        do Screen.drawRectangle(370,90,450,100);//**
+        do Screen.drawRectangle(440,90,450,160);//**
+        do Screen.drawRectangle(500,30,510,250);
+
+        return;
+
+    }
+
+    method int getStrikes()
+        {
+            return strikes;
+        }
+
+    
+
+    // set up wall positions
+    method void initializeWalls() {
+        // vertical walls
+        let verticalWalls[0] = 5;      // (0,30,10,250)
+        let verticalWallStartY[0] = 25;    // 30 + 5
+        let verticalWallEndY[0] = 255;     // 250 + 5
+
+        let verticalWalls[1] = 475;    // (470,0,480,220)
+        let verticalWallStartY[1] = 0;     // 0 + 5
+        let verticalWallEndY[1] = 225;     // 220 + 5
+
+        let verticalWalls[2] = 35;     // (30,60,40,220)
+        let verticalWallStartY[2] = 55;    // 60 - 5
+        let verticalWallEndY[2] = 225;     // 220 + 5
+
+        let verticalWalls[3] = 65;     // (60,90,70,190)
+        let verticalWallStartY[3] = 85;    // 90 - 5
+        let verticalWallEndY[3] = 195;     // 190 + 5
+
+        let verticalWalls[4] = 95;     // (90,90,100,130)
+        let verticalWallStartY[4] = 85;    // 90 - 5
+        let verticalWallEndY[4] = 135;     // 130 + 5
+
+        let verticalWalls[5] = 155;    // (150,140,160,190)
+        let verticalWallStartY[5] = 135;   // 140 - 5
+        let verticalWallEndY[5] = 195;     // 190 + 5
+
+        let verticalWalls[6] = 185;    // (180,120,190,190)
+        let verticalWallStartY[6] = 115;   // 120 - 5
+        let verticalWallEndY[6] = 195;     // 190 + 5
+
+        let verticalWalls[7] = 205;    // (200,30,210,90)
+        let verticalWallStartY[7] = 25;    // 30 - 5
+        let verticalWallEndY[7] = 95;      // 90 + 5
+
+        let verticalWalls[8] = 215;    // (210,120,220,160)
+        let verticalWallStartY[8] = 115;   // 120 - 5
+        let verticalWallEndY[8] = 165;     // 160 + 5
+
+        let verticalWalls[9] = 245;    // (240,90,250,130)
+        let verticalWallStartY[9] = 85;    // 90 - 5
+        let verticalWallEndY[9] = 135;     // 130 + 5
+
+        let verticalWalls[10] = 315;   // (310,90,320,160)
+        let verticalWallStartY[10] = 85;   // 90 - 5
+        let verticalWallEndY[10] = 165;    // 160 + 5
+
+        let verticalWalls[11] = 345;   // (340,60,350,130)
+        let verticalWallStartY[11] = 55;   // 60 - 5
+        let verticalWallEndY[11] = 135;    // 130 + 5
+
+        let verticalWalls[12] = 415;   // (410,120,420,160)
+        let verticalWallStartY[12] = 115;  // 120 - 5
+        let verticalWallEndY[12] = 165;    // 160 + 5
+
+        let verticalWalls[13] = 445;   // (440,180,450,220) **
+        let verticalWallStartY[13] = 175;  // 180 - 5
+        let verticalWallEndY[13] = 225;    // 220 + 5
+
+        let verticalWalls[14] = 445;   // (440,90,450,160) **
+        let verticalWallStartY[14] = 85;   // 90 - 5
+        let verticalWallEndY[14] = 165;    // 160 + 5
+
+        let verticalWalls[15] = 505;   // (500,30,510,250)
+        let verticalWallStartY[15] = 25;   // 30 - 5
+        let verticalWallEndY[15] = 255;    // 250 + 5
+
+
+        // horizontal walls
+        let horizontalWalls[0] = 5;     // (0,0,510,10)
+        let horizontalWallStartX[0] = 0;    // 0 
+        let horizontalWallEndX[0] = 515;    // 510 + 5
+
+        let horizontalWalls[1] = 35;    // (0,30,450,40)
+        let horizontalWallStartX[1] = 0;    // 0 
+        let horizontalWallEndX[1] = 455;    // 450 + 5
+
+        let horizontalWalls[2] = 65;    // (30,60,180,70)
+        let horizontalWallStartX[2] = 25;   // 30 - 5
+        let horizontalWallEndX[2] = 185;    // 180 + 5
+
+        let horizontalWalls[3] = 65;    // (230,60,450,70) **
+        let horizontalWallStartX[3] = 225;  // 230 - 5
+        let horizontalWallEndX[3] = 455;    // 450 + 5
+
+        let horizontalWalls[4] = 95;    // (120,90,320,100)
+        let horizontalWallStartX[4] = 115;  // 120 - 5
+        let horizontalWallEndX[4] = 325;    // 320 + 5
+
+        let horizontalWalls[5] = 95;    // (370,90,450,100) **
+        let horizontalWallStartX[5] = 365;  // 370 - 5
+        let horizontalWallEndX[5] = 455;    // 450 + 5
+
+        let horizontalWalls[6] = 125;   // (90,120,160,130)
+        let horizontalWallStartX[6] = 85;   // 90 - 5
+        let horizontalWallEndX[6] = 165;    // 160 + 5
+
+        let horizontalWalls[7] = 125;   // (180,120,220,130)
+        let horizontalWallStartX[7] = 175;  // 180 - 5
+        let horizontalWallEndX[7] = 225;    // 220 + 5
+
+        let horizontalWalls[8] = 125;   // (240,120,290,130)
+        let horizontalWallStartX[8] = 235;  // 240 - 5
+        let horizontalWallEndX[8] = 295;    // 290 + 5
+
+        let horizontalWalls[9] = 125;   // (340,120,420,130)
+        let horizontalWallStartX[9] = 335;  // 340 - 5
+        let horizontalWallEndX[9] = 425;    // 420 + 5
+
+        let horizontalWalls[10] = 155;  // (60,150,130,160)
+        let horizontalWallStartX[10] = 55;  // 60 - 5
+        let horizontalWallEndX[10] = 135;   // 130 + 5
+
+        let horizontalWalls[11] = 155;  // (240,150,390,160)
+        let horizontalWallStartX[11] = 235; // 240 - 5
+        let horizontalWallEndX[11] = 395;   // 390 + 5
+
+        let horizontalWalls[12] = 185;  // (60,180,160,190)
+        let horizontalWallStartX[12] = 55;  // 60 - 5
+        let horizontalWallEndX[12] = 165;   // 160 + 5
+
+        let horizontalWalls[13] = 185;  // (180,180,450,190) **
+        let horizontalWallStartX[13] = 175; // 180 - 5
+        let horizontalWallEndX[13] = 455;   // 450 + 5
+
+        let horizontalWalls[14] = 215;  // (30,210,480,220)
+        let horizontalWallStartX[14] = 25;  // 30 - 5
+        let horizontalWallEndX[14] = 485;   // 480 + 5
+
+        let horizontalWalls[15] = 245;  // (0,240,510,250)
+        let horizontalWallStartX[15] = 0;   // 0 
+        let horizontalWallEndX[15] = 515;   // 510 + 5
+
+        return;
+    }
+
+    method boolean canMoveLeft(int playerX, int playerY) {
+        var int i, nextX;
+        let nextX = playerX - 3;
+        let i = 0;
+        
+        while (i < numVerticalWalls) {
+            if ((Math.abs(nextX - verticalWalls[i])) < 10) {
+                if ((playerY > verticalWallStartY[i]) & (playerY < verticalWallEndY[i])) {
+                    if (strikes > 0) { let strikes = strikes - 1; }
+                    return false;
+                }
+            }
+            let i = i + 1;
+        }
+        return true | (strikes = 0);
+    }
+
+    method boolean canMoveRight(int playerX, int playerY) {
+        var int i, nextX;
+        let nextX = playerX + 3;
+        let i = 0;
+        
+        while (i < numVerticalWalls) {
+            if ((Math.abs(nextX - verticalWalls[i])) < 10) {
+                if ((playerY > verticalWallStartY[i]) & (playerY < verticalWallEndY[i])) {
+                    if (strikes > 0) { let strikes = strikes - 1; }
+                    return false;
+                }
+            }
+            let i = i + 1;
+        }
+        return true | (strikes = 0);
+    }
+
+    method boolean canMoveUp(int playerX, int playerY) {
+        var int i, nextY;
+        let nextY = playerY - 3;
+        let i = 0;
+        
+        while (i < numHorizontalWalls) {
+            if ((Math.abs(nextY - horizontalWalls[i])) < 10) {
+                if ((playerX > horizontalWallStartX[i]) & (playerX < horizontalWallEndX[i])) {
+                    if (strikes > 0) { let strikes = strikes - 1; }
+                    return false;
+                }
+            }
+            let i = i + 1;
+        }
+        return true | (strikes = 0);
+    }
+
+    method boolean canMoveDown(int playerX, int playerY) {
+        var int i, nextY;
+        let nextY = playerY + 3;
+        let i = 0;
+        
+        while (i < numHorizontalWalls) {
+            if ((Math.abs(nextY - horizontalWalls[i])) < 10) {
+                if ((playerX > horizontalWallStartX[i]) & (playerX < horizontalWallEndX[i])) {
+                    if (strikes > 0) { let strikes = strikes - 1; }
+                    return false;
+                }
+            }
+            let i = i + 1;
+        }
+        return true | (strikes = 0);
+    }
+
+    method void dispose() {
+        do verticalWalls.dispose();
+        do verticalWallStartY.dispose();
+        do verticalWallEndY.dispose();
+        do horizontalWalls.dispose();
+        do horizontalWallStartX.dispose();
+        do horizontalWallEndX.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+
+
+}   
